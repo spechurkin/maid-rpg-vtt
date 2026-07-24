@@ -1,3 +1,5 @@
-2026/07/04-20:17:28.205 6fc0 Recovering log #45
-2026/07/04-20:17:28.246 6fc0 Delete type=0 #45
-2026/07/04-20:17:28.246 6fc0 Delete type=3 #43
+2026/07/15-00:01:08.674 8c68 Log #59: 0 ops saved to Table #60 OK
+2026/07/15-00:01:08.674 8c68 Archiving L:\Foundry 13 Data\Data\systems\maid-rpg-vtt\packs\costumes/000059.log: OK
+2026/07/15-00:01:08.675 8c68 Table #57: 75 entries OK
+2026/07/15-00:01:08.678 8c68 Archiving L:\Foundry 13 Data\Data\systems\maid-rpg-vtt\packs\costumes/MANIFEST-000058: OK
+2026/07/15-00:01:08.681 8c68 **** Repaired leveldb L:\Foundry 13 Data\Data\systems\maid-rpg-vtt\packs\costumes; recovered 1 files; 45640 bytes. Some data may have been lost. ****
