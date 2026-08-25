@@ -1,12 +1,18 @@
 import {MaidActorSheet} from "./maid-sheet.mjs";
 
 export class MaidButlerSheet extends MaidActorSheet {
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["maid-rpg", "sheet", "actor", "butler"],
-            template: "systems/maid-rpg-vtt/templates/actor/butler-sheet.hbs",
+    static DEFAULT_OPTIONS = {
+        classes: ["butler"],
+        position: {
             width: 620,
             height: 620
-        });
-    }
+        }
+    };
+
+    static PARTS = {
+        sheet: {
+            template: "systems/maid-rpg-vtt/templates/actor/butler-sheet.hbs",
+            scrollable: [""]
+        }
+    };
 }

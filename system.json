@@ -2,10 +2,10 @@
   "id": "maid-rpg-vtt",
   "title": "Maid RPG",
   "description": "Adaptation of Roll20 Maid RPG system for Foundry VTT V13",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "13",
-    "verified": "14.364",
+    "verified": "14.367",
     "maximum": "14"
   },
   "authors": [
@@ -20,6 +20,7 @@
     "module/maid-rpg.mjs"
   ],
   "styles": [
+    "styles/main.css",
     "styles/maid-rpg.css",
     "styles/chat-rolls.css"
   ],
@@ -35,6 +36,53 @@
       "path": "lang/ru.json"
     }
   ],
+  "documentTypes": {
+    "Actor": {
+      "maid": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      },
+      "butler": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      },
+      "master": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "description",
+          "notes",
+          "abilities"
+        ]
+      }
+    },
+    "Item": {
+      "item": {
+        "htmlFields": [
+          "description",
+          "restrictions",
+          "benefits",
+          "notes"
+        ]
+      },
+      "uniform": {
+        "htmlFields": [
+          "description",
+          "restrictions",
+          "benefits",
+          "notes"
+        ]
+      }
+    }
+  },
   "packs": [
     {
       "label": "The Great List of Items",
@@ -42,7 +90,7 @@
       "name": "items-list",
       "path": "./packs/items-list.db",
       "system": "maid-rpg-vtt",
-      "banner": "systems/maid-rpg-vtt/images/compendium-banner.png"
+      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.png"
     },
     {
       "label": "Costumes",
@@ -50,7 +98,7 @@
       "name": "costumes",
       "path": "./packs/costumes.db",
       "system": "maid-rpg-vtt",
-      "banner": "systems/maid-rpg-vtt/images/compendium-banner.png"
+      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.png"
     },
     {
       "label": "Roll Tables",
@@ -58,9 +106,10 @@
       "name": "roll-tables",
       "path": "./packs/roll-tables.db",
       "system": "maid-rpg-vtt",
-      "banner": "systems/maid-rpg-vtt/images/compendium-banner.png"
+      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.png"
     }
   ],
+  "background": "systems/maid-rpg-vtt/assets/images/Foundry-Background.png",
   "url": "https://github.com/spechurkin/maid-rpg-vtt",
   "manifest": "https://github.com/spechurkin/maid-rpg-vtt/releases/latest/download/system.json",
   "download": "https://github.com/spechurkin/maid-rpg-vtt/releases/latest/download/maid-rpg-vtt.zip"

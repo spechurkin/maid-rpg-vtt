@@ -132,17 +132,13 @@
     text-transform: uppercase;
 }
 
-.maid-rpg .maid-role-radios {
-    display: flex;
-    gap: 0.65rem;
-    justify-content: center;
-}
-
 .maid-rpg .compact-grid {
     gap: 0.5rem;
 }
 
+.maid-rpg.maid-character-sheet select,
 .maid-rpg .identity-panel input,
+.maid-rpg .identity-panel select,
 .maid-rpg .maid-types-panel select,
 .maid-rpg .feature-box select,
 .maid-rpg .note-box textarea,
@@ -161,7 +157,7 @@
 .maid-rpg .maid-sheet-grid {
     display: grid;
     gap: 0.5rem;
-    grid-template-columns: 275px 1fr;
+    grid-template-columns: 310px 1fr;
 }
 
 .maid-rpg .attributes-panel h3,
@@ -171,6 +167,26 @@
     font-size: 1rem;
     margin: 0 0 0.35rem;
     text-align: center;
+}
+
+.maid-rpg .veteran-bonus-row {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 0.35rem;
+}
+
+.maid-rpg .veteran-bonus-row .underlined-label {
+    font-size: 0.75rem;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.maid-rpg .veteran-bonus-row select {
+    display: block;
+    margin-top: 0.15rem;
+    min-width: 0;
+    width: 100%;
 }
 
 .maid-rpg .attribute-grid {
@@ -191,15 +207,28 @@
 }
 
 .maid-rpg .attribute-inputs input {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #111;
     text-align: center;
 }
 
 .maid-rpg .attribute-inputs span {
+    color: #111;
     display: block;
     font-size: 0.65rem;
     text-align: center;
     text-decoration: underline;
     text-transform: uppercase;
+}
+
+.maid-rpg .quick-rolls button,
+.maid-rpg .quick-rolls button:hover,
+.maid-rpg .quick-rolls button:focus,
+.inventory-add-button {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #111;
 }
 
 .maid-rpg .feature-row {
@@ -229,7 +258,7 @@
     min-height: 7rem;
 }
 
-.maid-rpg .note-box .editor {
+.maid-rpg .note-box :is(.editor, prose-mirror) {
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -241,6 +270,17 @@
     color: #1f2933;
     min-height: 12rem;
     padding: 2px 5px;
+}
+
+.maid-rpg prose-mirror button.toggle {
+    padding: 0;
+    text-align: center;
+}
+
+.maid-rpg prose-mirror button.toggle > i {
+    margin: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .maid-rpg .note-box h3 input {
@@ -261,6 +301,7 @@
     text-align: center;
     text-decoration: underline;
     text-transform: uppercase;
+    white-space: nowrap;
     width: 100%;
 }
 
@@ -341,11 +382,28 @@
     gap: 0.25rem;
 }
 
-body.game .app.window-app .window-content {
+body.game .app.window-app .window-content,
+body.game .application.maid-rpg .window-content {
     background: white;
+    color: #111;
 }
 
-body.game .app option, body.game .app optgroup {
+body.game .application.maid-rpg .window-content :is(h1, h2, h3, h4, h5, h6, label, p, output, input, select, textarea),
+body.game .application.maid-rpg .window-content option,
+body.game .application.maid-rpg .window-content optgroup {
+    color: #111;
+}
+
+body.game .application.maid-rpg .window-content input::placeholder,
+body.game .application.maid-rpg .window-content textarea::placeholder {
+    color: #111;
+    opacity: 0.7;
+}
+
+body.game .app option,
+body.game .app optgroup,
+body.game .application.maid-rpg option,
+body.game .application.maid-rpg optgroup {
     background: white;
 }
 
@@ -382,7 +440,7 @@ h3 {
 .maid-rpg.npc .npc-sheet-grid {
     display: grid;
     gap: 0.5rem;
-    grid-template-columns: 275px 1fr;
+    grid-template-columns: 310px 1fr;
 }
 
 .maid-rpg.npc .npc-main-panel {
@@ -422,7 +480,7 @@ h3 {
     text-transform: none;
 }
 
-.maid-rpg.npc .npc-rich-field .editor {
+.maid-rpg.npc .npc-rich-field :is(.editor, prose-mirror) {
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -660,6 +718,10 @@ h3 {
 }
 
 .maid-rpg.item .item-title-panel h1 input {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #1f2933;
     font-size: 2rem;
     font-weight: 700;
     text-align: center;
@@ -681,7 +743,7 @@ h3 {
 
 .maid-rpg.item .underlined-field input,
 .maid-rpg.item .stacked-field textarea,
-.maid-rpg.item .item-rich-field .editor {
+.maid-rpg.item .item-rich-field :is(.editor, prose-mirror) {
     margin-top: 0.25rem;
 }
 
@@ -699,7 +761,7 @@ h3 {
     min-height: 95px;
 }
 
-.maid-rpg.item .item-rich-field .editor {
+.maid-rpg.item .item-rich-field :is(.editor, prose-mirror) {
     min-height: 13rem;
 }
 
@@ -722,11 +784,11 @@ h3 {
     text-align: center;
 }
 
-.maid-rpg.item .item-rich-field .editor {
+.maid-rpg.item .item-rich-field :is(.editor, prose-mirror) {
     border: 1px solid #ddd;
 }
 
-.maid-rpg.item .item-rich-field .editor,
+.maid-rpg.item .item-rich-field :is(.editor, prose-mirror),
 .maid-rpg.item .item-rich-field .editor-content {
     background: #fff;
     border-radius: 4px;

@@ -1,6 +1,6 @@
-<form class="{{cssClass}} maid-character-sheet npc-character-sheet" autocomplete="off">
+<div class="maid-rpg maid-character-sheet npc-character-sheet scrollable">
     <header class="npc-sheet-header bordered-panel">
-        <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}"/>
+        <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
         <section class="npc-title-panel">
             <h1>{{localize "MAID_RPG.Npc.CharacterSheet"}}</h1>
             <div class="npc-identity-grid">
@@ -30,7 +30,7 @@
             <div class="attribute-grid">
                 {{#each system.attributes as |value key|}}
                     <div class="attribute-card">
-                        <button class="attribute-roll" type="button" data-roll-attribute="{{key}}">{{localize
+                        <button class="attribute-roll" type="button" data-action="rollAttribute" data-roll-attribute="{{key}}">{{localize
                                 (lookup ../config.attributes key)}}</button>
                         <input class="npc-attribute-value" type="number" name="system.attributes.{{key}}"
                                value="{{value}}" min="0"/>
@@ -45,14 +45,14 @@
             </div>
             <div class="npc-textarea-label npc-rich-field">
                 <span>{{localize "MAID_RPG.Npc.Abilities"}}</span>
-                {{editor enrichedAbilities target="system.abilities" button=true owner=owner editable=editable
-                         engine="prosemirror"}}
+                {{formInput systemFields.abilities enriched=enrichedAbilities value=system.abilities
+                            name="system.abilities" toggled=true}}
             </div>
             <div class="npc-textarea-label npc-rich-field">
                 <span>{{localize "MAID_RPG.Notes"}}</span>
-                {{editor enrichedNotes target="system.notes" button=true owner=owner editable=editable
-                         engine="prosemirror"}}
+                {{formInput systemFields.notes enriched=enrichedNotes value=system.notes
+                            name="system.notes" toggled=true}}
             </div>
         </section>
     </main>
-</form>
+</div>

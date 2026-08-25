@@ -44,7 +44,7 @@
     "Notes": "Заметки",
     "Resolve": "Решимость",
     "Roll": "Бросок",
-    "RollAttribute": "{name} делает бросок: {attribute} × 1d6",
+    "RollAttribute": "{attribute}",
     "Stress": "Стресс",
     "Tags": "Теги",
     "Value": "Ценность",
@@ -220,7 +220,7 @@
     },
     "Butler": {
       "CharacterSheet": "Лист персонажа дворецкого",
-      "VeteranBonusAttribute": "Бонус Ветерана к характеристике",
+      "VeteranBonusAttribute": "Бонус Ветерана",
       "Type": "Тип дворецкого",
       "Types": "Типы дворецкого",
       "ButlerType": {

@@ -44,7 +44,7 @@
     "Notes": "Notes",
     "Resolve": "Resolve",
     "Roll": "Roll",
-    "RollAttribute": "{name} rolls {attribute} × 1d6",
+    "RollAttribute": "{attribute}",
     "Stress": "Stress",
     "Tags": "Tags",
     "Value": "Value",
@@ -341,7 +341,7 @@
         "Option66": "(66) Cyborg",
         "DescriptionPlaceholder": "Special Quality description."
       },
-      "VeteranBonusAttribute": "Veteran Bonus Attribute"
+      "VeteranBonusAttribute": "Veteran Bonus"
     },
     "Master": {
       "CharacterSheet": "Master Character Sheet",

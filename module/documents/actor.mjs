@@ -24,7 +24,11 @@ export class MaidActor extends Actor {
         const modifiers = this.type === "master"
             ? this.constructor.getManualAttributeMods(system.attributeMods)
             : this.type === "butler"
-                ? this.constructor.calculateButlerTypeAttributeMods(system.butlerTypes, system.veteranBonusAttribute)
+                ? this.constructor.calculateButlerTypeAttributeMods(
+                    system.butlerTypes,
+                    system.veteranBonusAttribute,
+                    system.veteranBonusAttribute2
+                )
                 : this.constructor.calculateTypeAttributeMods(system.maidTypes, CONFIG.MAID_RPG.maidTypeAttributeMods);
         system.attributeMods = modifiers;
         system.attributeTotals = Object.fromEntries(
@@ -78,15 +82,20 @@ export class MaidActor extends Actor {
         return modifiers;
     }
 
-    static calculateButlerTypeAttributeMods(butlerTypes = [], veteranBonusAttribute = "") {
+    static calculateButlerTypeAttributeMods(
+        butlerTypes = [],
+        veteranBonusAttribute = "",
+        veteranBonusAttribute2 = ""
+    ) {
         const modifiers = this.calculateTypeAttributeMods(butlerTypes, CONFIG.MAID_RPG.butlerTypeAttributeMods);
         const selectedTypes = Array.isArray(butlerTypes)
             ? butlerTypes
             : Object.values(butlerTypes ?? {});
         const veteranCount = selectedTypes.filter((type) => type === "veteran").length;
 
-        if (veteranCount > 0 && Object.hasOwn(CONFIG.MAID_RPG.attributes ?? {}, veteranBonusAttribute)) {
-            modifiers[veteranBonusAttribute] = Number(modifiers[veteranBonusAttribute] || 0) + veteranCount;
+        for (const attribute of [veteranBonusAttribute, veteranBonusAttribute2].slice(0, veteranCount)) {
+            if (!Object.hasOwn(CONFIG.MAID_RPG.attributes ?? {}, attribute)) continue;
+            modifiers[attribute] = Number(modifiers[attribute] || 0) + 1;
         }
 
         return modifiers;

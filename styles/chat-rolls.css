@@ -5,30 +5,35 @@
 .chat-log .chat-message .dice-roll {
     --maid-roll-ink: #1f2933;
     --maid-roll-border: #2f2f2f;
-    --maid-roll-paper: #ffffff;
-    --maid-roll-soft: #f4f4f4;
-    --maid-roll-accent: rgba(96, 44, 112, 0.18);
+    --maid-roll-paper: #fffdf8;
+    --maid-roll-soft: #f7f1e8;
+    --maid-roll-accent: #963523;
+    --maid-roll-accent-soft: rgba(150, 53, 35, 0.12);
     color: var(--maid-roll-ink);
     margin: 0.35rem 0 0;
 }
 
 .chat-log .chat-message .dice-result {
-    background: var(--maid-roll-paper);
-    border: 3px solid var(--maid-roll-border);
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
-    padding: 0.5rem;
+    background:
+        linear-gradient(135deg, var(--maid-roll-accent-soft), transparent 42%),
+        var(--maid-roll-paper);
+    border: 2px solid var(--maid-roll-border);
+    border-radius: 6px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+    padding: 0.6rem;
 }
 
 .chat-log .chat-message .dice-formula {
-    background: linear-gradient(90deg, var(--maid-roll-accent), transparent);
-    border: 1px dotted #b8b8b8;
-    border-radius: 0;
+    background: var(--maid-roll-accent-soft);
+    border: 0;
+    border-bottom: 1px solid var(--maid-roll-accent);
+    border-radius: 4px 4px 0 0;
     color: #111;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     margin: 0 0 0.45rem;
-    padding: 0.35rem 0.45rem;
+    padding: 0.4rem 0.5rem;
     text-align: center;
     text-transform: uppercase;
 }
@@ -38,7 +43,7 @@
     border: 1px solid #d8d8d8;
     border-radius: 4px;
     color: #111;
-    font-size: 2rem;
+    font-size: 2.1rem;
     font-weight: 700;
     line-height: 1;
     margin: 0.45rem 0 0;
@@ -59,19 +64,15 @@
 }
 
 .chat-log .chat-message .tooltip-part {
-    border: 1px dotted #c7c7c7;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px dotted #b9aa9c;
+    border-radius: 4px;
     margin: 0;
     padding: 0.35rem;
 }
 
 .chat-log .chat-message .part-header {
-    align-items: center;
-    border-bottom: 1px solid var(--color-underline-header, #c9c7b8);
-    display: flex;
-    gap: 0.5rem;
-    justify-content: space-between;
-    margin-bottom: 0.35rem;
-    padding-bottom: 0.2rem;
+    display: none;
 }
 
 .chat-log .chat-message .part-formula,
@@ -121,5 +122,7 @@
 .chat-log .chat-message .flavor-text {
     color: #111;
     font-weight: 700;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    text-align: center;
+    font-size: 1rem;
 }

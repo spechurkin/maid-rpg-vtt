@@ -1,19 +1,28 @@
 import {MaidActorSheet} from "./maid-sheet.mjs";
 
 export class MaidNpcSheet extends MaidActorSheet {
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["maid-rpg", "sheet", "actor", "npc"],
-            template: "systems/maid-rpg-vtt/templates/actor/npc-sheet.hbs",
+    static DEFAULT_OPTIONS = {
+        classes: ["npc"],
+        position: {
             width: 620,
             height: 680
-        });
-    }
+        }
+    };
 
-    async getData(options) {
-        const context = await super.getData(options);
+    static PARTS = {
+        sheet: {
+            template: "systems/maid-rpg-vtt/templates/actor/npc-sheet.hbs",
+            scrollable: [""]
+        }
+    };
+
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
         const enrichOptions = {async: true, secrets: this.actor.isOwner};
-        context.enrichedAbilities = await TextEditor.enrichHTML(this.actor.system.abilities ?? "", enrichOptions);
+        context.enrichedAbilities = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+            this.actor.system.abilities ?? "",
+            enrichOptions
+        );
         return context;
     }
 }

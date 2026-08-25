@@ -1,15 +1,15 @@
-<form class="{{cssClass}} maid-item-sheet" autocomplete="off">
+<div class="maid-rpg item maid-item-sheet scrollable">
     <header class="maid-sheet-header item-sheet-header">
         <div class="bordered-panel item-image-panel">
-            <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+            <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}"/>
         </div>
         <div class="bordered-panel maid-sheet-title item-title-panel">
-            <h2>{{localize (lookup config.itemTypes item.type)}}</h2>
+            <h2>{{localize (lookup config.itemTypes sheetType)}}</h2>
             <h1><input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'Name'}}"/></h1>
         </div>
     </header>
 
-    {{#if (eq item.type "uniform")}}
+    {{#if (eq sheetType "uniform")}}
         <section class="bordered-panel item-card uniform-fields">
             <div class="grid two-col">
                 <label class="underlined-field">{{localize "MAID_RPG.Item.Cost"}}
@@ -23,22 +23,22 @@
                 <div class="note-heading-strip">
                     <h3>{{localize "MAID_RPG.Item.Restrictions"}}</h3>
                 </div>
-                {{editor enrichedRestrictions target="system.restrictions" button=true owner=owner editable=editable
-                         engine="prosemirror"}}
+                {{formInput systemFields.restrictions enriched=enrichedRestrictions value=system.restrictions
+                            name="system.restrictions" toggled=true}}
             </div>
             <div class="stacked-field item-rich-field item-block">
                 <div class="note-heading-strip">
                     <h3>{{localize "MAID_RPG.Item.Benefits"}}</h3>
                 </div>
-                {{editor enrichedBenefits target="system.benefits" button=true owner=owner editable=editable
-                         engine="prosemirror"}}
+                {{formInput systemFields.benefits enriched=enrichedBenefits value=system.benefits
+                            name="system.benefits" toggled=true}}
             </div>
             <div class="stacked-field item-rich-field item-block">
                 <div class="note-heading-strip">
                     <h3>{{localize "MAID_RPG.Item.Notes"}}</h3>
                 </div>
-                {{editor enrichedDescription target="system.description" button=true owner=owner editable=editable
-                         engine="prosemirror"}}
+                {{formInput systemFields.description enriched=enrichedDescription value=system.description
+                            name="system.description" toggled=true}}
             </div>
         </section>
     {{else}}
@@ -51,9 +51,9 @@
                 <div class="note-heading-strip">
                     <h3>{{localize "MAID_RPG.Item.Description"}}</h3>
                 </div>
-                {{editor enrichedDescription target="system.description" button=true owner=owner editable=editable
-                         engine="prosemirror"}}
+                {{formInput systemFields.description enriched=enrichedDescription value=system.description
+                            name="system.description" toggled=true}}
             </div>
         </section>
     {{/if}}
-</form>
+</div>

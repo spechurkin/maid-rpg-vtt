@@ -1,0 +1,45 @@
+@font-face {
+    font-family: "Gabriela";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/Gabriela.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Myriad Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../assets/fonts/Myriad.ttf") format("truetype");
+}
+
+:root {
+    --maid-rpg-font-body: "Myriad Pro", "Myriad", Arial, sans-serif;
+    --maid-rpg-font-heading: "Gabriela", Georgia, serif;
+    --font-primary: var(--maid-rpg-font-body);
+    --font-body: var(--maid-rpg-font-body);
+    --font-sans: var(--maid-rpg-font-body);
+    --font-serif: var(--maid-rpg-font-heading);
+}
+
+body h1,
+body h1>*,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body [role="heading"] {
+    font-family: var(--maid-rpg-font-heading) !important;
+}
+
+body,
+body *:where(:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands):not([class^="fa-"]):not([class*=" fa-"]):not(.material-icons):not(.material-symbols-outlined)) {
+    font-family: var(--maid-rpg-font-body) !important;
+}
+
+body .maid-rpg .attribute-roll,
+body .maid-rpg .maid-sheet-tabs .item {
+    font-family: var(--maid-rpg-font-heading) !important;
+}
