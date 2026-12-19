@@ -1,4 +1,49 @@
 export class MaidActor extends Actor {
+    static clampAttributeValue(value) {
+        return Math.max(0, Number(value || 0));
+    }
+
+    static getManualAttributeMods(attributeMods = {}) {
+        const attributeKeys = Object.keys(CONFIG.MAID_RPG.attributes ?? {});
+        return Object.fromEntries(attributeKeys.map((key) => [key, Number(attributeMods?.[key] || 0)]));
+    }
+
+    static calculateTypeAttributeMods(selected = [], modifierConfig = {}) {
+        const attributeKeys = Object.keys(CONFIG.MAID_RPG.attributes ?? {});
+        const modifiers = Object.fromEntries(attributeKeys.map((key) => [key, 0]));
+        const selectedTypes = Array.isArray(selected)
+            ? selected
+            : Object.values(selected ?? {});
+
+        for (const type of selectedTypes) {
+            const typeModifiers = modifierConfig?.[type] ?? {};
+            for (const [key, value] of Object.entries(typeModifiers)) {
+                if (key === "any") continue;
+                modifiers[key] = Number(modifiers[key] || 0) + Number(value || 0);
+            }
+        }
+        return modifiers;
+    }
+
+    static calculateButlerTypeAttributeMods(
+        butlerTypes = [],
+        veteranBonusAttribute = "",
+        veteranBonusAttribute2 = ""
+    ) {
+        const modifiers = this.calculateTypeAttributeMods(butlerTypes, CONFIG.MAID_RPG.butlerTypeAttributeMods);
+        const selectedTypes = Array.isArray(butlerTypes)
+            ? butlerTypes
+            : Object.values(butlerTypes ?? {});
+        const veteranCount = selectedTypes.filter((type) => type === "veteran").length;
+
+        for (const attribute of [veteranBonusAttribute, veteranBonusAttribute2].slice(0, veteranCount)) {
+            if (!Object.hasOwn(CONFIG.MAID_RPG.attributes ?? {}, attribute)) continue;
+            modifiers[attribute] = Number(modifiers[attribute] || 0) + 1;
+        }
+
+        return modifiers;
+    }
+
     async _preCreate(data, options, user) {
         await super._preCreate(data, options, user);
         const disposition = this.type === "npc"
@@ -54,51 +99,6 @@ export class MaidActor extends Actor {
                 changed[key] = this.constructor.clampAttributeValue(value);
             }
         }
-    }
-
-    static clampAttributeValue(value) {
-        return Math.max(0, Number(value || 0));
-    }
-
-    static getManualAttributeMods(attributeMods = {}) {
-        const attributeKeys = Object.keys(CONFIG.MAID_RPG.attributes ?? {});
-        return Object.fromEntries(attributeKeys.map((key) => [key, Number(attributeMods?.[key] || 0)]));
-    }
-
-    static calculateTypeAttributeMods(selected = [], modifierConfig = {}) {
-        const attributeKeys = Object.keys(CONFIG.MAID_RPG.attributes ?? {});
-        const modifiers = Object.fromEntries(attributeKeys.map((key) => [key, 0]));
-        const selectedTypes = Array.isArray(selected)
-            ? selected
-            : Object.values(selected ?? {});
-
-        for (const type of selectedTypes) {
-            const typeModifiers = modifierConfig?.[type] ?? {};
-            for (const [key, value] of Object.entries(typeModifiers)) {
-                if (key === "any") continue;
-                modifiers[key] = Number(modifiers[key] || 0) + Number(value || 0);
-            }
-        }
-        return modifiers;
-    }
-
-    static calculateButlerTypeAttributeMods(
-        butlerTypes = [],
-        veteranBonusAttribute = "",
-        veteranBonusAttribute2 = ""
-    ) {
-        const modifiers = this.calculateTypeAttributeMods(butlerTypes, CONFIG.MAID_RPG.butlerTypeAttributeMods);
-        const selectedTypes = Array.isArray(butlerTypes)
-            ? butlerTypes
-            : Object.values(butlerTypes ?? {});
-        const veteranCount = selectedTypes.filter((type) => type === "veteran").length;
-
-        for (const attribute of [veteranBonusAttribute, veteranBonusAttribute2].slice(0, veteranCount)) {
-            if (!Object.hasOwn(CONFIG.MAID_RPG.attributes ?? {}, attribute)) continue;
-            modifiers[attribute] = Number(modifiers[attribute] || 0) + 1;
-        }
-
-        return modifiers;
     }
 
     async rollAttribute(attributeKey) {

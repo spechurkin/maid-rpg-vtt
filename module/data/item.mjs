@@ -26,6 +26,8 @@ class BaseItemData extends foundry.abstract.TypeDataModel {
     }
 }
 
-export class MaidItemData extends BaseItemData {}
+export class MaidItemData extends BaseItemData {
+}
 
-export class MaidUniformData extends BaseItemData {}
+export class MaidUniformData extends BaseItemData {
+}

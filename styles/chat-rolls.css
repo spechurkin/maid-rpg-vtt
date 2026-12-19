@@ -14,9 +14,8 @@
 }
 
 .chat-log .chat-message .dice-result {
-    background:
-        linear-gradient(135deg, var(--maid-roll-accent-soft), transparent 42%),
-        var(--maid-roll-paper);
+    background: linear-gradient(135deg, var(--maid-roll-accent-soft), transparent 42%),
+    var(--maid-roll-paper);
     border: 2px solid var(--maid-roll-border);
     border-radius: 6px;
     box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);

@@ -29,6 +29,19 @@ export class MaidItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemShe
         }
     };
 
+    static async _onEditImage(event, target) {
+        event.preventDefault();
+        if (!this.isEditable) return null;
+
+        const field = target.dataset.edit ?? "img";
+        const picker = new foundry.applications.apps.FilePicker.implementation({
+            type: "image",
+            current: foundry.utils.getProperty(this.document, field),
+            callback: (path) => this.document.update({[field]: path})
+        });
+        return picker.render({force: true});
+    }
+
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
         context.config = CONFIG.MAID_RPG;
@@ -52,19 +65,6 @@ export class MaidItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemShe
             enrichOptions
         );
         return context;
-    }
-
-    static async _onEditImage(event, target) {
-        event.preventDefault();
-        if (!this.isEditable) return null;
-
-        const field = target.dataset.edit ?? "img";
-        const picker = new foundry.applications.apps.FilePicker.implementation({
-            type: "image",
-            current: foundry.utils.getProperty(this.document, field),
-            callback: (path) => this.document.update({[field]: path})
-        });
-        return picker.render({force: true});
     }
 }
 
