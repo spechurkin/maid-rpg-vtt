@@ -1,5 +1,40 @@
 .maid-rpg.sheet {
-    min-width: 900px;
+    min-width: 320px;
+}
+
+.maid-rpg.sheet .window-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.maid-rpg.sheet .window-content > .scrollable {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #111 #f1f1f1;
+}
+
+.maid-rpg.sheet .window-content > .scrollable::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.maid-rpg.sheet .window-content > .scrollable::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.maid-rpg.sheet .window-content > .scrollable::-webkit-scrollbar-thumb {
+    background: #111;
+    border: 2px solid #f1f1f1;
+    border-radius: 6px;
+}
+
+.maid-rpg.sheet .window-content > .scrollable:focus-visible {
+    outline: 2px solid #663a78;
+    outline-offset: -2px;
 }
 
 .maid-rpg .maid-sheet-title {
@@ -382,7 +417,6 @@
     gap: 0.25rem;
 }
 
-body.game .app.window-app .window-content,
 body.game .application.maid-rpg .window-content {
     background: white;
     color: #111;
@@ -400,14 +434,12 @@ body.game .application.maid-rpg .window-content textarea::placeholder {
     opacity: 0.7;
 }
 
-body.game .app option,
-body.game .app optgroup,
 body.game .application.maid-rpg option,
 body.game .application.maid-rpg optgroup {
     background: white;
 }
 
-h3 {
+.maid-rpg h3 {
     border-bottom: none;
 }
 
@@ -694,7 +726,7 @@ h3 {
 }
 
 .maid-rpg.item {
-    min-height: 650px;
+    min-height: 250px;
 }
 
 .maid-rpg.item.maid-item-sheet {

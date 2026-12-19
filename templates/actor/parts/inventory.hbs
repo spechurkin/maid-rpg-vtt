@@ -4,7 +4,8 @@
             <h3>{{localize "MAID_RPG.Tab.Inventory"}}</h3>
         </div>
         {{#if editable}}
-            <button class="inventory-add-button" type="button" data-action="inventoryItem" data-item-action="create" data-item-type="item"
+            <button class="inventory-add-button" type="button" data-action="inventoryItem" data-item-action="create"
+                    data-item-type="item"
                     title="{{localize 'MAID_RPG.Item.AddCustom'}}">
                 <i class="fas fa-plus"></i>
                 <span>{{localize "MAID_RPG.Item.AddCustom"}}</span>
@@ -20,7 +21,8 @@
                     <img class="inventory-image" src="{{item.img}}" alt="{{item.name}}"/>
 
                     <div class="inventory-item-main">
-                        <button class="inventory-item-name" type="button" data-action="inventoryItem" data-item-action="edit"
+                        <button class="inventory-item-name" type="button" data-action="inventoryItem"
+                                data-item-action="edit"
                                 title="{{localize 'MAID_RPG.Item.Edit'}}">
                             {{item.name}}
                         </button>
@@ -34,10 +36,12 @@
 
                     {{#if ../editable}}
                         <div class="inventory-item-controls">
-                            <button type="button" data-action="inventoryItem" data-item-action="edit" title="{{localize 'MAID_RPG.Item.Edit'}}">
+                            <button type="button" data-action="inventoryItem" data-item-action="edit"
+                                    title="{{localize 'MAID_RPG.Item.Edit'}}">
                                 <i class="fas fa-edit"></i>
                             </button>
-                            <button type="button" data-action="inventoryItem" data-item-action="delete" title="{{localize 'MAID_RPG.Item.Delete'}}">
+                            <button type="button" data-action="inventoryItem" data-item-action="delete"
+                                    title="{{localize 'MAID_RPG.Item.Delete'}}">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>

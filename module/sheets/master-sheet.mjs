@@ -4,7 +4,7 @@ export class MaidMasterSheet extends MaidActorSheet {
     static DEFAULT_OPTIONS = {
         classes: ["master"],
         position: {
-            width: 620,
+            width: 1120,
             height: 620
         }
     };

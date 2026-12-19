@@ -5,7 +5,7 @@ export class MaidActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
         tag: "form",
         classes: ["maid-rpg", "sheet", "actor"],
         position: {
-            width: 620,
+            width: 840,
             height: 680
         },
         window: {
@@ -20,8 +20,7 @@ export class MaidActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
             inventoryItem: this._onInventoryItemAction,
             rollAttribute: this._onRollAttribute,
             rollFormula: this._onRollFormula
-        },
-        dragDrop: [{dragSelector: ".inventory-item", dropSelector: ".maid-character-sheet"}]
+        }
     };
 
     static PARTS = {
@@ -30,41 +29,6 @@ export class MaidActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
             scrollable: [""]
         }
     };
-
-    #dragDrop;
-
-    constructor(options = {}) {
-        super(options);
-        this.#dragDrop = this._createDragDropHandlers();
-    }
-
-    async _prepareContext(options) {
-        const context = await super._prepareContext(options);
-        context.config = CONFIG.MAID_RPG;
-        context.actor = this.actor;
-        context.system = this.actor.system;
-        context.systemFields = this.actor.system.schema.fields;
-        context.editable = this.isEditable;
-        context.owner = this.actor.isOwner;
-        context.activeTab = this.tabGroups.primary ??= "main";
-        context.inventoryItems = this._prepareInventoryItems();
-        context.hasInventoryItems = context.inventoryItems.length > 0;
-        const enrichOptions = {async: true, secrets: this.actor.isOwner};
-        context.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(
-            this.actor.system.description ?? "",
-            enrichOptions
-        );
-        context.enrichedNotes = await ux.TextEditor.implementation.enrichHTML(
-            this.actor.system.notes ?? "",
-            enrichOptions
-        );
-        return context;
-    }
-
-    _onRender(context, options) {
-        super._onRender(context, options);
-        this.#dragDrop.forEach((dragDrop) => dragDrop.bind(this.element));
-    }
 
     static async _onEditImage(event, target) {
         event.preventDefault();
@@ -95,9 +59,32 @@ export class MaidActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
         return this._handleInventoryItemAction(event, target);
     }
 
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        context.config = CONFIG.MAID_RPG;
+        context.actor = this.actor;
+        context.system = this.actor.system;
+        context.systemFields = this.actor.system.schema.fields;
+        context.editable = this.isEditable;
+        context.owner = this.actor.isOwner;
+        context.activeTab = this.tabGroups.primary ??= "main";
+        context.inventoryItems = this._prepareInventoryItems();
+        context.hasInventoryItems = context.inventoryItems.length > 0;
+        const enrichOptions = {async: true, secrets: this.actor.isOwner};
+        context.enrichedDescription = await ux.TextEditor.implementation.enrichHTML(
+            this.actor.system.description ?? "",
+            enrichOptions
+        );
+        context.enrichedNotes = await ux.TextEditor.implementation.enrichHTML(
+            this.actor.system.notes ?? "",
+            enrichOptions
+        );
+        return context;
+    }
+
     _prepareInventoryItems() {
         if (this.actor.type === "npc") return [];
-        return this.actor.items.contents.map((item) => {
+        return [...this.actor.items.contents].sort((a, b) => a.sort - b.sort).map((item) => {
             const typeLabel = game.i18n.localize(CONFIG.MAID_RPG.itemTypes[item.type] ?? item.type);
             const details = this._prepareInventoryItemDetails(item);
             return {
@@ -168,21 +155,6 @@ export class MaidActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
         return row ? this.actor.items.get(row.dataset.itemId) : null;
     }
 
-    _createDragDropHandlers() {
-        return this.options.dragDrop.map((config) => {
-            config.permissions = {
-                dragstart: this._canDragStart.bind(this),
-                drop: this._canDragDrop.bind(this)
-            };
-            config.callbacks = {
-                dragstart: this._onDragStart.bind(this),
-                dragover: this._onDragOver.bind(this),
-                drop: this._onDrop.bind(this)
-            };
-            return new DragDrop(config);
-        });
-    }
-
     _canDragStart() {
         return this.actor.type !== "npc" && this.isEditable;
     }
@@ -191,73 +163,16 @@ export class MaidActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
         return this.actor.type !== "npc" && this.isEditable;
     }
 
-    _onDragStart(event) {
-        const item = this._getInventoryItem(event.currentTarget);
-        if (!item) return;
-        event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+    async _onDropItem(event, item) {
+        const result = await super._onDropItem(event, item);
+        if (result) this._activateInventoryTab();
+        return result;
     }
 
-    _onDragOver() {
-    }
-
-    async _onDrop(event) {
-        const data = ux.TextEditor.implementation.getDragEventData(event);
-        const allowed = Hooks.call("dropActorSheetData", this.actor, this, data);
-        if (allowed === false) return false;
-
-        if (data.type === "Item") return this._onDropItem(event, data);
-        if (data.type === "Folder") return this._onDropFolder(event, data);
-        return false;
-    }
-
-    async _onDropItem(event, data) {
-        if (this.actor.type === "npc" || !this.isEditable) return false;
-        const item = await Item.implementation.fromDropData(data);
-        let created;
-
-        if (this.actor.uuid === item.parent?.uuid) {
-            created = await this._onSortItem(event, item);
-        } else {
-            created = await this._onDropItemCreate(item);
-        }
-
-        this._activateInventoryTab();
-        return created;
-    }
-
-    async _onDropFolder(event, data) {
-        if (this.actor.type === "npc" || !this.isEditable) return [];
-        const folder = await Folder.implementation.fromDropData(data);
-        if (folder.type !== "Item") return [];
-        const created = await this._onDropItemCreate(folder.contents);
-        this._activateInventoryTab();
-        return created;
-    }
-
-    _onDropItemCreate(itemData) {
-        const items = Array.isArray(itemData) ? itemData : [itemData];
-        return this.actor.createEmbeddedDocuments(
-            "Item",
-            items.map((item) => item.toObject ? item.toObject() : item)
-        );
-    }
-
-    _onSortItem(event, item) {
-        const dropTarget = event.target.closest("[data-item-id]");
-        if (!dropTarget) return null;
-
-        const target = this.actor.items.get(dropTarget.dataset.itemId);
-        if (!target || item.id === target.id) return null;
-
-        const siblings = Array.from(dropTarget.parentElement.children)
-            .map((element) => element.dataset.itemId)
-            .filter((id) => id && id !== item.id)
-            .map((id) => this.actor.items.get(id));
-        const updates = SortingHelpers.performIntegerSort(item, {target, siblings}).map(({target: document, update}) => ({
-            ...update,
-            _id: document.id
-        }));
-        return this.actor.updateEmbeddedDocuments("Item", updates);
+    async _onDropFolder(event, folder) {
+        const result = await super._onDropFolder(event, folder);
+        if (result && folder.type === "Item") this._activateInventoryTab();
+        return result;
     }
 
     _activateInventoryTab() {

@@ -4,7 +4,7 @@ export class MaidButlerSheet extends MaidActorSheet {
     static DEFAULT_OPTIONS = {
         classes: ["butler"],
         position: {
-            width: 620,
+            width: 900,
             height: 620
         }
     };

@@ -1,4 +1,4 @@
-<div class="maid-rpg maid-character-sheet scrollable">
+<div class="maid-rpg maid-character-sheet scrollable" role="region" aria-label="{{actor.name}}" tabindex="0">
     {{#if (eq actor.type "butler")}}
         <header class="maid-sheet-header">
             <section class="maid-sheet-title">
@@ -45,140 +45,158 @@
         </header>
 
         <nav class="sheet-tabs tabs maid-sheet-tabs" data-group="primary">
-            <a class="item {{#if (eq activeTab "main")}}active{{/if}}" data-action="tab" data-group="primary" data-tab="main">{{localize "MAID_RPG.Tab.Main"}}</a>
-            <a class="item {{#if (eq activeTab "bio")}}active{{/if}}" data-action="tab" data-group="primary" data-tab="bio">{{localize "MAID_RPG.Tab.Bio"}}</a>
-            <a class="item {{#if (eq activeTab "inventory")}}active{{/if}}" data-action="tab" data-group="primary" data-tab="inventory">{{localize "MAID_RPG.Tab.Inventory"}}</a>
+            <a class="item {{#if (eq activeTab "main")}}active{{/if}}" data-action="tab" data-group="primary"
+               data-tab="main">{{localize "MAID_RPG.Tab.Main"}}</a>
+            <a class="item {{#if (eq activeTab "bio")}}active{{/if}}" data-action="tab" data-group="primary"
+               data-tab="bio">{{localize "MAID_RPG.Tab.Bio"}}</a>
+            <a class="item {{#if (eq activeTab "inventory")}}active{{/if}}" data-action="tab" data-group="primary"
+               data-tab="inventory">{{localize "MAID_RPG.Tab.Inventory"}}</a>
         </nav>
 
         <section class="sheet-body">
             <section class="tab {{#if (eq activeTab "main")}}active{{/if}}" data-group="primary" data-tab="main">
                 <main class="maid-sheet-grid">
-            <aside class="attributes-panel bordered-panel">
-                <div class="note-heading-strip">
-                    <h3>{{localize "MAID_RPG.Sheet.Attributes"}}</h3>
-                </div>
-                <div class="veteran-bonus-row">
-                    <label class="underlined-label">{{localize "MAID_RPG.Butler.VeteranBonusAttribute"}} 1
-                        <select name="system.veteranBonusAttribute">
-                            {{selectOptions config.attributes selected=system.veteranBonusAttribute localize=true
-                                            blank=""}}
-                        </select>
-                    </label>
-                    <label class="underlined-label">{{localize "MAID_RPG.Butler.VeteranBonusAttribute"}} 2
-                        <select name="system.veteranBonusAttribute2">
-                            {{selectOptions config.attributes selected=system.veteranBonusAttribute2 localize=true
-                                            blank=""}}
-                        </select>
-                    </label>
-                </div>
-                <div class="attribute-grid">
-                    {{#each system.attributes as |value key|}}
-                        <div class="attribute-card">
-                            <button class="attribute-roll" type="button" data-action="rollAttribute" data-roll-attribute="{{key}}">{{localize
-                                    (lookup ../config.attributes key)}}</button>
-                            <output class="attribute-total">{{lookup ../system.attributeTotals key}}</output>
-                            <div class="attribute-inputs">
-                                <label><input type="number" name="system.attributes.{{key}}"
-                                              value="{{value}}" min="0"/><span>{{localize "MAID_RPG.Sheet.Base"}}</span></label>
-                                <label><input type="number" name="system.attributeMods.{{key}}"
-                                              value="{{lookup ../system.attributeMods key}}" readonly/><span>{{localize
-                                        "MAID_RPG.Sheet.Mod"}}</span></label>
+                    <aside class="attributes-panel bordered-panel">
+                        <div class="note-heading-strip">
+                            <h3>{{localize "MAID_RPG.Sheet.Attributes"}}</h3>
+                        </div>
+                        <div class="veteran-bonus-row">
+                            <label class="underlined-label">{{localize "MAID_RPG.Butler.VeteranBonusAttribute"}} 1
+                                <select name="system.veteranBonusAttribute">
+                                    {{selectOptions config.attributes selected=system.veteranBonusAttribute localize=true
+                                                    blank=""}}
+                                </select>
+                            </label>
+                            <label class="underlined-label">{{localize "MAID_RPG.Butler.VeteranBonusAttribute"}} 2
+                                <select name="system.veteranBonusAttribute2">
+                                    {{selectOptions config.attributes selected=system.veteranBonusAttribute2
+                                                    localize=true
+                                                    blank=""}}
+                                </select>
+                            </label>
+                        </div>
+                        <div class="attribute-grid">
+                            {{#each system.attributes as |value key|}}
+                                <div class="attribute-card">
+                                    <button class="attribute-roll" type="button" data-action="rollAttribute"
+                                            data-roll-attribute="{{key}}">{{localize
+                                            (lookup ../config.attributes key)}}</button>
+                                    <output class="attribute-total">{{lookup ../system.attributeTotals key}}</output>
+                                    <div class="attribute-inputs">
+                                        <label><input type="number" name="system.attributes.{{key}}"
+                                                      value="{{value}}" min="0"/><span>{{localize
+                                                "MAID_RPG.Sheet.Base"}}</span></label>
+                                        <label><input type="number" name="system.attributeMods.{{key}}"
+                                                      value="{{lookup ../system.attributeMods key}}"
+                                                      readonly/><span>{{localize
+                                                "MAID_RPG.Sheet.Mod"}}</span></label>
+                                    </div>
+                                </div>
+                            {{/each}}
+                        </div>
+                        <div class="note-heading-strip">
+                            <h3>{{localize "MAID_RPG.Sheet.QuickRolls"}}</h3>
+                        </div>
+                        <div class="quick-rolls grid two-col">
+                            <button type="button" data-action="rollFormula" data-roll-formula="1d6">D6</button>
+                            <button type="button" data-action="rollFormula" data-roll-formula="2d6">2D6</button>
+                            <button type="button" data-action="rollFormula" data-roll-formula="1d6 * 10 + 1d6">D66
+                            </button>
+                            <button type="button" data-action="rollFormula"
+                                    data-roll-formula="1d6 * 100 + 1d6 * 10 + 1d6">D666
+                            </button>
+                        </div>
+                    </aside>
+
+                    <section class="maid-main-panel">
+                        <div class="grid three-col feature-row">
+                            <section class="feature-box">
+                                <div class="note-heading-strip">
+                                    <h3>{{localize "MAID_RPG.Butler.Root.Label"}}</h3>
+                                </div>
+                                <select name="system.root">{{selectOptions config.butlerRoots selected=system.root
+                                                                           localize=true
+                                                                           blank=""}}</select>
+                                <textarea name="system.rootDescription" placeholder="{{localize
+                                        'MAID_RPG.Butler.Root.DescriptionPlaceholder'}}">{{system.rootDescription}}</textarea>
+                            </section>
+                            <section class="feature-box">
+                                <div class="note-heading-strip">
+                                    <h3>{{localize "MAID_RPG.Butler.ButlerPower.Label"}} 1</h3>
+                                </div>
+                                <select name="system.butlerPowers.0">
+                                    <option value=""></option>
+                                    {{#each config.butlerPowers as |group|}}
+                                        <optgroup label="{{localize group.label}}">
+                                            {{#each group.options as |label value|}}
+                                                <option value="{{value}}"
+                                                        {{#if (eq (lookup @root.system.butlerPowers 0) value)}}selected{{/if}}>{{localize
+                                                        label}}</option>
+                                            {{/each}}
+                                        </optgroup>
+                                    {{/each}}
+                                </select>
+                                <textarea name="system.butlerPowerDescriptions.0" placeholder="{{localize
+                                        'MAID_RPG.Butler.ButlerPower.DescriptionPlaceholder'}}">{{lookup
+                                        system.butlerPowerDescriptions 0}}</textarea>
+                            </section>
+                            <section class="feature-box">
+                                <div class="note-heading-strip">
+                                    <h3>{{localize "MAID_RPG.Butler.ButlerPower.Label"}} 2</h3>
+                                </div>
+                                <select name="system.butlerPowers.1">
+                                    <option value=""></option>
+                                    {{#each config.butlerPowers as |group|}}
+                                        <optgroup label="{{localize group.label}}">
+                                            {{#each group.options as |label value|}}
+                                                <option value="{{value}}"
+                                                        {{#if (eq (lookup @root.system.butlerPowers 1) value)}}selected{{/if}}>{{localize
+                                                        label}}</option>
+                                            {{/each}}
+                                        </optgroup>
+                                    {{/each}}
+                                </select>
+                                <textarea name="system.butlerPowerDescriptions.1" placeholder="{{localize
+                                        'MAID_RPG.Butler.ButlerPower.DescriptionPlaceholder'}}">{{lookup
+                                        system.butlerPowerDescriptions 1}}</textarea>
+                            </section>
+                        </div>
+
+                        <section class="qualities-panel">
+                            <div class="note-heading-strip">
+                                <h3>{{localize "MAID_RPG.Butler.SpecialQuality.Plural"}}</h3>
                             </div>
-                        </div>
-                    {{/each}}
-                </div>
-                <div class="note-heading-strip">
-                    <h3>{{localize "MAID_RPG.Sheet.QuickRolls"}}</h3>
-                </div>
-                <div class="quick-rolls grid two-col">
-                    <button type="button" data-action="rollFormula" data-roll-formula="1d6">D6</button>
-                    <button type="button" data-action="rollFormula" data-roll-formula="2d6">2D6</button>
-                    <button type="button" data-action="rollFormula" data-roll-formula="1d6 * 10 + 1d6">D66</button>
-                    <button type="button" data-action="rollFormula" data-roll-formula="1d6 * 100 + 1d6 * 10 + 1d6">D666</button>
-                </div>
-            </aside>
-
-            <section class="maid-main-panel">
-                <div class="grid three-col feature-row">
-                    <section class="feature-box">
-                        <div class="note-heading-strip">
-                            <h3>{{localize "MAID_RPG.Butler.Root.Label"}}</h3>
-                        </div>
-                        <select name="system.root">{{selectOptions config.butlerRoots selected=system.root localize=true
-                                                                   blank=""}}</select>
-                        <textarea name="system.rootDescription" placeholder="{{localize
-                                'MAID_RPG.Butler.Root.DescriptionPlaceholder'}}">{{system.rootDescription}}</textarea>
-                    </section>
-                    <section class="feature-box">
-                        <div class="note-heading-strip">
-                            <h3>{{localize "MAID_RPG.Butler.ButlerPower.Label"}} 1</h3>
-                        </div>
-                        <select name="system.butlerPowers.0">
-                            <option value=""></option>
-                            {{#each config.butlerPowers as |group|}}
-                                <optgroup label="{{localize group.label}}">
-                                    {{#each group.options as |label value|}}
-                                        <option value="{{value}}" {{#if (eq (lookup @root.system.butlerPowers 0) value)}}selected{{/if}}>{{localize label}}</option>
-                                    {{/each}}
-                                </optgroup>
-                            {{/each}}
-                        </select>
-                        <textarea name="system.butlerPowerDescriptions.0" placeholder="{{localize
-                                'MAID_RPG.Butler.ButlerPower.DescriptionPlaceholder'}}">{{lookup
-                                system.butlerPowerDescriptions 0}}</textarea>
-                    </section>
-                    <section class="feature-box">
-                        <div class="note-heading-strip">
-                            <h3>{{localize "MAID_RPG.Butler.ButlerPower.Label"}} 2</h3>
-                        </div>
-                        <select name="system.butlerPowers.1">
-                            <option value=""></option>
-                            {{#each config.butlerPowers as |group|}}
-                                <optgroup label="{{localize group.label}}">
-                                    {{#each group.options as |label value|}}
-                                        <option value="{{value}}" {{#if (eq (lookup @root.system.butlerPowers 1) value)}}selected{{/if}}>{{localize label}}</option>
-                                    {{/each}}
-                                </optgroup>
-                            {{/each}}
-                        </select>
-                        <textarea name="system.butlerPowerDescriptions.1" placeholder="{{localize
-                                'MAID_RPG.Butler.ButlerPower.DescriptionPlaceholder'}}">{{lookup
-                                system.butlerPowerDescriptions 1}}</textarea>
-                    </section>
-                </div>
-
-                <section class="qualities-panel">
-                    <div class="note-heading-strip">
-                        <h3>{{localize "MAID_RPG.Butler.SpecialQuality.Plural"}}</h3>
-                    </div>
-                    <div class="grid three-col feature-row">
-                        <section class="feature-box">
-                            <select name="system.specialQualities.0">{{selectOptions config.butlerSpecialQualities
-                                                                                     selected=(lookup system.specialQualities 0)
-                                                                                     localize=true blank=""}}</select>
-                            <textarea name="system.specialQualityDescriptions.0" placeholder="{{localize
-                                    'MAID_RPG.Butler.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
-                                    system.specialQualityDescriptions 0}}</textarea>
+                            <div class="grid three-col feature-row">
+                                <section class="feature-box">
+                                    <select name="system.specialQualities.0">{{selectOptions
+                                            config.butlerSpecialQualities
+                                            selected=(lookup system.specialQualities 0)
+                                            localize=true blank=""}}</select>
+                                    <textarea name="system.specialQualityDescriptions.0" placeholder="{{localize
+                                            'MAID_RPG.Butler.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
+                                            system.specialQualityDescriptions 0}}</textarea>
+                                </section>
+                                <section class="feature-box">
+                                    <select name="system.specialQualities.1">{{selectOptions
+                                            config.butlerSpecialQualities
+                                            selected=(lookup system.specialQualities 1)
+                                            localize=true blank=""}}</select>
+                                    <textarea name="system.specialQualityDescriptions.1" placeholder="{{localize
+                                            'MAID_RPG.Butler.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
+                                            system.specialQualityDescriptions 1}}</textarea>
+                                </section>
+                                <section class="feature-box">
+                                    <select name="system.specialQualities.2">{{selectOptions
+                                            config.butlerSpecialQualities
+                                            selected=(lookup system.specialQualities 2)
+                                            localize=true blank=""}}</select>
+                                    <textarea name="system.specialQualityDescriptions.2" placeholder="{{localize
+                                            'MAID_RPG.Butler.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
+                                            system.specialQualityDescriptions 2}}</textarea>
+                                </section>
+                            </div>
                         </section>
-                        <section class="feature-box">
-                            <select name="system.specialQualities.1">{{selectOptions config.butlerSpecialQualities
-                                                                                     selected=(lookup system.specialQualities 1)
-                                                                                     localize=true blank=""}}</select>
-                            <textarea name="system.specialQualityDescriptions.1" placeholder="{{localize
-                                    'MAID_RPG.Butler.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
-                                    system.specialQualityDescriptions 1}}</textarea>
-                        </section>
-                        <section class="feature-box">
-                            <select name="system.specialQualities.2">{{selectOptions config.butlerSpecialQualities
-                                                                                     selected=(lookup system.specialQualities 2)
-                                                                                     localize=true blank=""}}</select>
-                            <textarea name="system.specialQualityDescriptions.2" placeholder="{{localize
-                                    'MAID_RPG.Butler.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
-                                    system.specialQualityDescriptions 2}}</textarea>
-                        </section>
-                    </div>
-                </section>
-            </section>
+                    </section>
                 </main>
 
                 <section class="maid-notes-grid">
@@ -195,14 +213,16 @@
                         </div>
                         <textarea
                                 name="system.maidWeapons"
-                                placeholder="{{localize 'MAID_RPG.Sheet.ButlerWeapons'}}">{{system.maidWeapons}}</textarea>
+                                placeholder="{{localize
+                                        'MAID_RPG.Sheet.ButlerWeapons'}}">{{system.maidWeapons}}</textarea>
                     </section>
                     <section class="note-box">
                         <div class="note-heading-strip">
                             <h3>{{localize "MAID_RPG.Favor"}}</h3>
                         </div>
                         <textarea name="system.favorNotes"
-                                  placeholder="{{localize 'MAID_RPG.Sheet.FavorPlaceholder'}}">{{system.favorNotes}}</textarea>
+                                  placeholder="{{localize
+                                          'MAID_RPG.Sheet.FavorPlaceholder'}}">{{system.favorNotes}}</textarea>
                     </section>
                     <section class="note-box">
                         <div class="note-heading-strip">
@@ -230,7 +250,8 @@
                         <div class="note-heading-strip">
                             <h3>{{localize "MAID_RPG.Sheet.Portrait"}}</h3>
                         </div>
-                        <img class="maid-profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
+                        <img class="maid-profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img"
+                             title="{{actor.name}}"/>
                     </section>
                     <section class="maid-backstory-panel note-box">
                         <div class="note-heading-strip">
@@ -247,13 +268,15 @@
                 </section>
             </section>
 
-            <section class="tab {{#if (eq activeTab "inventory")}}active{{/if}}" data-group="primary" data-tab="inventory">
+            <section class="tab {{#if (eq activeTab "inventory")}}active{{/if}}" data-group="primary"
+                     data-tab="inventory">
                 {{> "systems/maid-rpg-vtt/templates/actor/parts/inventory.hbs"}}
             </section>
         </section>
     {{else}}
         <header class="sheet-header">
-            <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
+            <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img"
+                 title="{{actor.name}}"/>
             <div class="header-fields">
                 <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'Name'}}"/></h1>
                 <div class="resources grid two-col">

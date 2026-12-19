@@ -1,4 +1,4 @@
-<div class="maid-rpg maid-character-sheet scrollable">
+<div class="maid-rpg maid-character-sheet scrollable" role="region" aria-label="{{actor.name}}" tabindex="0">
     {{#if (eq actor.type "master")}}
         <header class="maid-sheet-header">
             <section class="maid-sheet-title">
@@ -40,100 +40,109 @@
         </header>
 
         <nav class="sheet-tabs tabs maid-sheet-tabs" data-group="primary">
-            <a class="item {{#if (eq activeTab "main")}}active{{/if}}" data-action="tab" data-group="primary" data-tab="main">{{localize "MAID_RPG.Tab.Main"}}</a>
-            <a class="item {{#if (eq activeTab "bio")}}active{{/if}}" data-action="tab" data-group="primary" data-tab="bio">{{localize "MAID_RPG.Tab.Bio"}}</a>
-            <a class="item {{#if (eq activeTab "inventory")}}active{{/if}}" data-action="tab" data-group="primary" data-tab="inventory">{{localize "MAID_RPG.Tab.Inventory"}}</a>
+            <a class="item {{#if (eq activeTab "main")}}active{{/if}}" data-action="tab" data-group="primary"
+               data-tab="main">{{localize "MAID_RPG.Tab.Main"}}</a>
+            <a class="item {{#if (eq activeTab "bio")}}active{{/if}}" data-action="tab" data-group="primary"
+               data-tab="bio">{{localize "MAID_RPG.Tab.Bio"}}</a>
+            <a class="item {{#if (eq activeTab "inventory")}}active{{/if}}" data-action="tab" data-group="primary"
+               data-tab="inventory">{{localize "MAID_RPG.Tab.Inventory"}}</a>
         </nav>
 
         <section class="sheet-body">
             <section class="tab {{#if (eq activeTab "main")}}active{{/if}}" data-group="primary" data-tab="main">
                 <main class="maid-sheet-grid">
-            <aside class="attributes-panel bordered-panel">
-                <div class="note-heading-strip">
-                    <h3>{{localize "MAID_RPG.Sheet.Attributes"}}</h3>
-                </div>
-                <div class="attribute-grid">
-                    {{#each system.attributes as |value key|}}
-                        <div class="attribute-card">
-                            <button class="attribute-roll" type="button" data-action="rollAttribute" data-roll-attribute="{{key}}">{{localize
-                                    (lookup ../config.attributes key)}}</button>
-                            <output class="attribute-total">{{lookup ../system.attributeTotals key}}</output>
-                            <div class="attribute-inputs">
-                                <label><input type="number" name="system.attributes.{{key}}"
-                                              value="{{value}}" min="0"/><span>{{localize "MAID_RPG.Sheet.Base"}}</span></label>
-                                <label><input type="number" name="system.attributeMods.{{key}}"
-                                              value="{{lookup ../system.attributeMods key}}"/><span>{{localize
-                                        "MAID_RPG.Sheet.Mod"}}</span></label>
-                            </div>
+                    <aside class="attributes-panel bordered-panel">
+                        <div class="note-heading-strip">
+                            <h3>{{localize "MAID_RPG.Sheet.Attributes"}}</h3>
                         </div>
-                    {{/each}}
-                </div>
-                <div class="note-heading-strip">
-                    <h3>{{localize "MAID_RPG.Sheet.QuickRolls"}}</h3>
-                </div>
-                <div class="quick-rolls grid two-col">
-                    <button type="button" data-action="rollFormula" data-roll-formula="1d6">D6</button>
-                    <button type="button" data-action="rollFormula" data-roll-formula="2d6">2D6</button>
-                    <button type="button" data-action="rollFormula" data-roll-formula="1d6 * 10 + 1d6">D66</button>
-                    <button type="button" data-action="rollFormula" data-roll-formula="1d6 * 100 + 1d6 * 10 + 1d6">D666</button>
-                </div>
-            </aside>
+                        <div class="attribute-grid">
+                            {{#each system.attributes as |value key|}}
+                                <div class="attribute-card">
+                                    <button class="attribute-roll" type="button" data-action="rollAttribute"
+                                            data-roll-attribute="{{key}}">{{localize
+                                            (lookup ../config.attributes key)}}</button>
+                                    <output class="attribute-total">{{lookup ../system.attributeTotals key}}</output>
+                                    <div class="attribute-inputs">
+                                        <label><input type="number" name="system.attributes.{{key}}"
+                                                      value="{{value}}" min="0"/><span>{{localize
+                                                "MAID_RPG.Sheet.Base"}}</span></label>
+                                        <label><input type="number" name="system.attributeMods.{{key}}"
+                                                      value="{{lookup ../system.attributeMods key}}"/><span>{{localize
+                                                "MAID_RPG.Sheet.Mod"}}</span></label>
+                                    </div>
+                                </div>
+                            {{/each}}
+                        </div>
+                        <div class="note-heading-strip">
+                            <h3>{{localize "MAID_RPG.Sheet.QuickRolls"}}</h3>
+                        </div>
+                        <div class="quick-rolls grid two-col">
+                            <button type="button" data-action="rollFormula" data-roll-formula="1d6">D6</button>
+                            <button type="button" data-action="rollFormula" data-roll-formula="2d6">2D6</button>
+                            <button type="button" data-action="rollFormula" data-roll-formula="1d6 * 10 + 1d6">D66
+                            </button>
+                            <button type="button" data-action="rollFormula"
+                                    data-roll-formula="1d6 * 100 + 1d6 * 10 + 1d6">D666
+                            </button>
+                        </div>
+                    </aside>
 
-            <section class="maid-main-panel">
-                <div class="grid three-col feature-row">
-                    <section class="feature-box">
-                        <div class="note-heading-strip">
-                            <h3>{{localize "MAID_RPG.Master.PowerSource.Label"}} 1</h3>
-                        </div>
-                        <select name="system.powerSources.0">{{selectOptions config.masterPowerSources
-                                                                             selected=(lookup system.powerSources 0)
-                                                                             localize=true blank=""}}</select>
-                        <textarea name="system.powerSourceDescriptions.0" placeholder="{{localize
-                                'MAID_RPG.Master.PowerSource.DescriptionPlaceholder'}}">{{lookup
-                                system.powerSourceDescriptions 0}}</textarea>
-                    </section>
-                    <section class="feature-box">
-                        <div class="note-heading-strip">
-                            <h3>{{localize "MAID_RPG.Master.PowerSource.Label"}} 2</h3>
-                        </div>
-                        <select name="system.powerSources.1">{{selectOptions config.masterPowerSources
-                                                                             selected=(lookup system.powerSources 1)
-                                                                             localize=true blank=""}}</select>
-                        <textarea name="system.powerSourceDescriptions.1" placeholder="{{localize
-                                'MAID_RPG.Master.PowerSource.DescriptionPlaceholder'}}">{{lookup
-                                system.powerSourceDescriptions 1}}</textarea>
-                    </section>
-                    <section class="feature-box">
-                        <div class="note-heading-strip">
-                            <h3>{{localize "MAID_RPG.Maid.StressExplosion.Label"}}</h3>
-                        </div>
-                        <select name="system.stressExplosion">{{selectOptions config.stressExplosions
-                                                                              selected=system.stressExplosion
-                                                                              localize=true blank=""}}</select>
-                        <textarea name="system.stressExplosionDescription" placeholder="{{localize
-                                'MAID_RPG.Maid.StressExplosion.DescriptionPlaceholder'}}">{{system.stressExplosionDescription}}</textarea>
-                    </section>
-                </div>
-
-                <section class="qualities-panel">
-                    <div class="note-heading-strip">
-                        <h3>{{localize "MAID_RPG.Master.SpecialQuality.Plural"}}</h3>
-                    </div>
-                    <div class="grid three-col feature-row">
-                        {{#each system.specialQualities as |quality index|}}
+                    <section class="maid-main-panel">
+                        <div class="grid three-col feature-row">
                             <section class="feature-box">
-                                <select name="system.specialQualities.{{index}}">{{selectOptions
-                                        ../config.masterSpecialQualities
-                                        selected=quality
-                                        localize=true blank=""}}</select>
-                                <textarea name="system.specialQualityDescriptions.{{index}}" placeholder="{{localize
-                                        'MAID_RPG.Master.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
-                                        ../system.specialQualityDescriptions index}}</textarea>
+                                <div class="note-heading-strip">
+                                    <h3>{{localize "MAID_RPG.Master.PowerSource.Label"}} 1</h3>
+                                </div>
+                                <select name="system.powerSources.0">{{selectOptions config.masterPowerSources
+                                                                                     selected=(lookup system.powerSources 0)
+                                                                                     localize=true blank=""}}</select>
+                                <textarea name="system.powerSourceDescriptions.0" placeholder="{{localize
+                                        'MAID_RPG.Master.PowerSource.DescriptionPlaceholder'}}">{{lookup
+                                        system.powerSourceDescriptions 0}}</textarea>
                             </section>
-                        {{/each}}
-                    </div>
-                </section>
-            </section>
+                            <section class="feature-box">
+                                <div class="note-heading-strip">
+                                    <h3>{{localize "MAID_RPG.Master.PowerSource.Label"}} 2</h3>
+                                </div>
+                                <select name="system.powerSources.1">{{selectOptions config.masterPowerSources
+                                                                                     selected=(lookup system.powerSources 1)
+                                                                                     localize=true blank=""}}</select>
+                                <textarea name="system.powerSourceDescriptions.1" placeholder="{{localize
+                                        'MAID_RPG.Master.PowerSource.DescriptionPlaceholder'}}">{{lookup
+                                        system.powerSourceDescriptions 1}}</textarea>
+                            </section>
+                            <section class="feature-box">
+                                <div class="note-heading-strip">
+                                    <h3>{{localize "MAID_RPG.Maid.StressExplosion.Label"}}</h3>
+                                </div>
+                                <select name="system.stressExplosion">{{selectOptions config.stressExplosions
+                                                                                      selected=system.stressExplosion
+                                                                                      localize=true blank=""}}</select>
+                                <textarea name="system.stressExplosionDescription" placeholder="{{localize
+                                        'MAID_RPG.Maid.StressExplosion.DescriptionPlaceholder'}}">{{system.stressExplosionDescription}}</textarea>
+                            </section>
+                        </div>
+
+                        <section class="qualities-panel">
+                            <div class="note-heading-strip">
+                                <h3>{{localize "MAID_RPG.Master.SpecialQuality.Plural"}}</h3>
+                            </div>
+                            <div class="grid three-col feature-row">
+                                {{#each system.specialQualities as |quality index|}}
+                                    <section class="feature-box">
+                                        <select name="system.specialQualities.{{index}}">{{selectOptions
+                                                ../config.masterSpecialQualities
+                                                selected=quality
+                                                localize=true blank=""}}</select>
+                                        <textarea name="system.specialQualityDescriptions.{{index}}"
+                                                  placeholder="{{localize
+                                                          'MAID_RPG.Master.SpecialQuality.DescriptionPlaceholder'}}">{{lookup
+                                                ../system.specialQualityDescriptions index}}</textarea>
+                                    </section>
+                                {{/each}}
+                            </div>
+                        </section>
+                    </section>
                 </main>
 
                 <section class="maid-notes-grid">
@@ -167,7 +176,8 @@
                         <div class="note-heading-strip">
                             <h3>{{localize "MAID_RPG.Sheet.Portrait"}}</h3>
                         </div>
-                        <img class="maid-profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
+                        <img class="maid-profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img"
+                             title="{{actor.name}}"/>
                     </section>
                     <section class="maid-backstory-panel note-box">
                         <div class="note-heading-strip">
@@ -201,13 +211,15 @@
                 </section>
             </section>
 
-            <section class="tab {{#if (eq activeTab "inventory")}}active{{/if}}" data-group="primary" data-tab="inventory">
+            <section class="tab {{#if (eq activeTab "inventory")}}active{{/if}}" data-group="primary"
+                     data-tab="inventory">
                 {{> "systems/maid-rpg-vtt/templates/actor/parts/inventory.hbs"}}
             </section>
         </section>
     {{else}}
         <header class="sheet-header">
-            <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
+            <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img"
+                 title="{{actor.name}}"/>
             <div class="header-fields">
                 <h1><input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'Name'}}"/></h1>
                 <div class="resources grid two-col">
