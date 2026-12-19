@@ -1,0 +1,89 @@
+name: Build system
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies and run tests
+        run: |
+          npm ci
+          npm test
+
+      - name: Validate version and Foundry release token
+        env:
+          TAG: ${{ github.ref_name }}
+          FOUNDRY_RELEASE: ${{ secrets.FOUNDRY_RELEASE }}
+        run: |
+          version=$(jq -er '.version | strings' package.json)
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || [[ "$TAG" != "$version" ]]; then
+            echo "Tag $TAG must match the semantic version in package.json: $version" >&2
+            exit 1
+          fi
+          if [[ -z "$FOUNDRY_RELEASE" ]]; then
+            echo "Missing FOUNDRY_RELEASE repository secret" >&2
+            exit 1
+          fi
+
+      - name: Package system
+        run: |
+          version=$(jq -er '.version | strings' package.json)
+          jq --arg version "$version" \
+            'if .version != "[version]" or (.download | contains("[version]") | not) then
+               error("system.json must contain version placeholders")
+             else
+               .version = $version | .download |= gsub("\\[version\\]"; $version)
+             end' system.json > system.json.tmp
+          mv system.json.tmp system.json
+          zip -r maid-rpg-vtt.zip system.json README.md assets babele lang module packs styles templates \
+            -x 'packs/*/lost/*' 'packs/*/LOCK' 'packs/*/LOG' 'packs/*/LOG.old'
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: maid-rpg-vtt-${{ github.ref_name }}
+          path: maid-rpg-vtt.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "Release $TAG"
+            gh release upload "$TAG" system.json maid-rpg-vtt.zip --clobber
+          else
+            gh release create "$TAG" system.json maid-rpg-vtt.zip \
+              --verify-tag --title "Release $TAG" --generate-notes
+          fi
+
+      - name: Publish Foundry package
+        env:
+          FOUNDRY_RELEASE: ${{ secrets.FOUNDRY_RELEASE }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          release_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
+          jq --arg manifest "$release_url/download/$TAG/system.json" \
+            --arg notes "$release_url/tag/$TAG" \
+            '{id, release: {version, manifest: $manifest, notes: $notes, compatibility}}' system.json > foundry-release.json
+          response=$(curl --silent --show-error --fail-with-body \
+            -X POST 'https://foundryvtt.com/_api/packages/release_version/' \
+            -H 'Content-Type: application/json' \
+            -H "Authorization: $FOUNDRY_RELEASE" \
+            --data-binary @foundry-release.json)
+          echo "$response" | jq -e '.status == "success"'

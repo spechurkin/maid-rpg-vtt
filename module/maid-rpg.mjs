@@ -22,7 +22,7 @@ function registerFonts() {
         editor: true,
         fonts: [
             {
-                urls: [`systems/${MAID_RPG.id}/assets/fonts/Gabriela.ttf`],
+                urls: [`systems/${MAID_RPG.id}/assets/fonts/Gabriela.woff2`],
                 weight: 400,
                 style: "normal"
             }
@@ -32,7 +32,7 @@ function registerFonts() {
         editor: true,
         fonts: [
             {
-                urls: [`systems/${MAID_RPG.id}/assets/fonts/Myriad.ttf`],
+                urls: [`systems/${MAID_RPG.id}/assets/fonts/Myriad.woff2`],
                 weight: 400,
                 style: "normal"
             }
@@ -59,8 +59,6 @@ Hooks.once("init", async () => {
         uniform: MaidUniformData
     });
 
-    const coreActorSheet = foundry.appv1?.sheets?.ActorSheet ?? foundry.applications.sheets.ActorSheetV2;
-    foundry.documents.collections.Actors.unregisterSheet("core", coreActorSheet);
     foundry.documents.collections.Actors.registerSheet(MAID_RPG.id, MaidActorSheet, {
         types: ["maid"], makeDefault: true, label: "TYPES.Actor.maid"
     });
@@ -74,8 +72,6 @@ Hooks.once("init", async () => {
         types: ["master"], makeDefault: true, label: "TYPES.Actor.master"
     });
 
-    const coreItemSheet = foundry.appv1?.sheets?.ItemSheet ?? foundry.applications.sheets.ItemSheetV2;
-    foundry.documents.collections.Items.unregisterSheet("core", coreItemSheet);
     foundry.documents.collections.Items.registerSheet(MAID_RPG.id, MaidItemSheet, {
         types: ["item"], makeDefault: true, label: "TYPES.Item.item"
     });

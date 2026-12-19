@@ -1,0 +1,23 @@
+{
+  "name": "maid-rpg-vtt",
+  "version": "1.2.0",
+  "description": "Unofficial Maid RPG system for Foundry Virtual Tabletop",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spechurkin/maid-rpg-vtt.git"
+  },
+  "homepage": "https://github.com/spechurkin/maid-rpg-vtt#readme",
+  "bugs": {
+    "url": "https://github.com/spechurkin/maid-rpg-vtt/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "handlebars": "^4.7.10"
+  }
+}

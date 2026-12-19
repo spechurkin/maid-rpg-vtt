@@ -2,10 +2,10 @@
   "id": "maid-rpg-vtt",
   "title": "Maid RPG",
   "description": "Adaptation of Roll20 Maid RPG system for Foundry VTT V13",
-  "version": "1.1.0",
+  "version": "[version]",
   "compatibility": {
     "minimum": "13",
-    "verified": "14.367",
+    "verified": "14.371",
     "maximum": "14"
   },
   "authors": [
@@ -88,29 +88,29 @@
       "label": "The Great List of Items",
       "type": "Item",
       "name": "items-list",
-      "path": "./packs/items-list.db",
+      "path": "packs/items-list",
       "system": "maid-rpg-vtt",
-      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.png"
+      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.webp"
     },
     {
       "label": "Costumes",
       "type": "Item",
       "name": "costumes",
-      "path": "./packs/costumes.db",
+      "path": "packs/costumes",
       "system": "maid-rpg-vtt",
-      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.png"
+      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.webp"
     },
     {
       "label": "Roll Tables",
       "type": "RollTable",
       "name": "roll-tables",
-      "path": "./packs/roll-tables.db",
+      "path": "packs/roll-tables",
       "system": "maid-rpg-vtt",
-      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.png"
+      "banner": "systems/maid-rpg-vtt/assets/images/compendium-banner.webp"
     }
   ],
-  "background": "systems/maid-rpg-vtt/assets/images/Foundry-Background.png",
+  "background": "systems/maid-rpg-vtt/assets/images/Foundry-Background.webp",
   "url": "https://github.com/spechurkin/maid-rpg-vtt",
   "manifest": "https://github.com/spechurkin/maid-rpg-vtt/releases/latest/download/system.json",
-  "download": "https://github.com/spechurkin/maid-rpg-vtt/releases/latest/download/maid-rpg-vtt.zip"
+  "download": "https://github.com/spechurkin/maid-rpg-vtt/releases/download/[version]/maid-rpg-vtt.zip"
 }
